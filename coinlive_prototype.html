@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinLive — Smart LIVE Finder</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#121622;--panel2:#191f2e;--line:#283044;--muted:#9aa5ba;--text:#f4f6fb;--pink:#ff3d75;--cyan:#45d6d0;--green:#4dd69b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#292044 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:26px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:22px;letter-spacing:-.6px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--pink),#8e5cff);display:grid;place-items:center;font-size:21px}
+.pill{border:1px solid #31574c;color:#8ef0c2;background:#10251f;padding:6px 11px;border-radius:99px;font-size:12px}
+.hero{padding:28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#191b2b,#111622 70%);margin-bottom:22px}
+.eyebrow{color:#ff86a8;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:1.5px}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.1;letter-spacing:-1.5px;margin:9px 0 10px}.sub{color:var(--muted);max-width:650px;margin:0 0 22px}
+.controls{display:grid;grid-template-columns:1fr 190px 170px auto;gap:10px}
+input,select,button{font:inherit;border-radius:12px;border:1px solid var(--line);padding:12px 14px;background:#0d111b;color:var(--text);min-width:0}
+button{cursor:pointer;background:linear-gradient(135deg,var(--pink),#b44fff);border:0;font-weight:750;padding-inline:20px}
+button.secondary{background:#20283a;border:1px solid #34405a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 24px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 12px}.sectionhead h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;display:flex;gap:14px;min-width:0}
+.avatar{width:58px;height:58px;flex:0 0 58px;border-radius:17px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,#39304e,#263c4b)}
+.info{min-width:0;flex:1}.name{font-weight:800;font-size:15px}.meta{font-size:12px;color:var(--muted);margin-top:3px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.tag{font-size:10px;padding:4px 7px;border-radius:7px;background:#20283a;color:#c5d0e5}.tag.good{color:#8ef0c2;background:#123027}.tag.warn{color:#ffd38a;background:#332818}
+.scoreline{display:flex;align-items:center;gap:9px;margin-top:10px}.bar{height:7px;background:#283044;border-radius:9px;overflow:hidden;flex:1}.bar i{height:100%;display:block;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:9px}.score{font-size:12px;font-weight:800;color:#8ef0c2}
+.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}.cardfoot small{color:var(--muted);font-size:11px}.open{font-size:12px;text-decoration:none;color:#fff;background:#2a3043;padding:7px 10px;border-radius:9px}
+.notice{margin-top:20px;padding:14px 16px;background:#171d2a;border:1px solid var(--line);border-radius:14px;color:#b7c1d4;font-size:12px}
+.empty{display:none;padding:28px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+footer{color:#647087;text-align:center;font-size:11px;margin-top:26px}
+@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}.controls button{grid-column:1/-1}.cards{grid-template-columns:1fr}.hero{padding:21px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand"><div class="logo">◉</div>CoinLive</div><div class="pill">● SMART FINDER · VN + GLOBAL</div></header>
+  <section class="hero">
+    <div class="eyebrow">TikTok LIVE discovery</div>
+    <h1>Tìm LIVE có cơ hội<br>nhận xu nhanh hơn.</h1>
+    <p class="sub">Bảng đề xuất thông minh ưu tiên LIVE có dấu hiệu sự kiện thưởng, trạng thái đang phát và thông tin rõ ràng. Chọn một LIVE để tự kiểm tra trên TikTok.</p>
+    <div class="controls">
+      <input id="search" placeholder="Tìm tên LIVE, quốc gia, từ khóa…">
+      <select id="country"><option value="all">Tất cả quốc gia</option><option value="VN">Việt Nam</option><option value="US">Hoa Kỳ</option><option value="TH">Thái Lan</option><option value="ID">Indonesia</option><option value="PH">Philippines</option></select>
+      <select id="sort"><option value="score">Điểm cơ hội cao</option><option value="viewers">Nhiều người xem</option><option value="new">Mới cập nhật</option></select>
+      <button id="refresh">↻ Làm mới</button>
+    </div>
+  </section>
+  <div class="stats">
+    <div class="stat"><b id="count">6</b><span>LIVE mẫu trong danh sách</span></div>
+    <div class="stat"><b id="avg">78%</b><span>Điểm cơ hội trung bình*</span></div>
+    <div class="stat"><b>2</b><span>Khu vực tìm kiếm</span></div>
+  </div>
+  <div class="sectionhead"><h2>Đề xuất cho bạn</h2><span class="hint">Sắp xếp theo điểm Smart Score</span></div>
+  <div class="cards" id="cards"></div>
+  <div class="empty" id="empty">Không tìm thấy LIVE phù hợp. Hãy thử từ khóa hoặc bộ lọc khác.</div>
+  <div class="notice"><b>⚠ Bản prototype:</b> Danh sách hiện là dữ liệu minh họa, chưa phải LIVE thật và chưa kết nối TikTok. Điểm Smart Score chỉ là mô hình xếp hạng thử nghiệm, không đảm bảo LIVE có xu. Để chạy thật cần tích hợp nguồn dữ liệu/API được TikTok cho phép; không nên tự động thu thập trái phép hoặc đăng nhập thay người dùng.</div>
+  <footer>CoinLive · Công cụ khám phá LIVE độc lập · Không liên kết hoặc được TikTok chứng thực.</footer>
+</div>
+<script>
+const samples=[
+ {name:"LIVE săn thưởng buổi tối",country:"VN",flag:"🇻🇳",region:"Việt Nam",viewers:1280,score:94,signal:"Có thông tin sự kiện thưởng",updated:"Vừa cập nhật",url:"https://www.tiktok.com/live",icon:"🎁",tags:["Có dấu hiệu thưởng","Đang phát"]},
+ {name:"Chill & mini game",country:"TH",flag:"🇹🇭",region:"Thái Lan",viewers:860,score:87,signal:"Tiêu đề nhắc mini game",updated:"2 phút trước",url:"https://www.tiktok.com/live",icon:"🎮",tags:["Mini game","Đang phát"]},
+ {name:"Daily rewards room",country:"US",flag:"🇺🇸",region:"Hoa Kỳ",viewers:2400,score:82,signal:"Có từ khóa rewards",updated:"3 phút trước",url:"https://www.tiktok.com/live",icon:"✨",tags:["Rewards keyword","Đang phát"]},
+ {name:"Giao lưu và nhận quà",country:"VN",flag:"🇻🇳",region:"Việt Nam",viewers:540,score:76,signal:"Có đề cập quà tặng",updated:"5 phút trước",url:"https://www.tiktok.com/live",icon:"🎤",tags:["Quà tặng","Đang phát"]},
+ {name:"Game time community",country:"PH",flag:"🇵🇭",region:"Philippines",viewers:1720,score:69,signal:"Nội dung trò chơi",updated:"7 phút trước",url:"https://www.tiktok.com/live",icon:"🕹️",tags:["Gaming","Cần kiểm tra"]},
+ {name:"Live santai malam",country:"ID",flag:"🇮🇩",region:"Indonesia",viewers:390,score:61,signal:"Chưa thấy tín hiệu thưởng rõ",updated:"9 phút trước",url:"https://www.tiktok.com/live",icon:"🌙",tags:["Đang phát","Cần kiểm tra"]}
+];
+const $=id=>document.getElementById(id);
+function render(){
+ let q=$("search").value.toLowerCase(),c=$("country").value,s=$("sort").value;
+ let data=samples.filter(x=>(c==="all"||x.country===c)&&[x.name,x.region,x.signal,...x.tags].join(" ").toLowerCase().includes(q));
+ if(s==="score")data.sort((a,b)=>b.score-a.score);if(s==="viewers")data.sort((a,b)=>b.viewers-a.viewers);if(s==="new")data.sort((a,b)=>parseInt(a.updated)-parseInt(b.updated));
+ $("count").textContent=data.length;$("avg").textContent=data.length?Math.round(data.reduce((n,x)=>n+x.score,0)/data.length)+"%":"—";
+ $("empty").style.display=data.length?"none":"block";
+ $("cards").innerHTML=data.map(x=>`<article class="card"><div class="avatar">${x.icon}</div><div class="info"><div class="name">${x.flag} ${x.name}</div><div class="meta">${x.region} · ${x.viewers.toLocaleString("vi-VN")} người xem</div><div class="tags">${x.tags.map(t=>`<span class="tag ${t.includes("thưởng")||t.includes("Rewards")?"good":""}">${t}</span>`).join("")}</div><div class="meta">${x.signal}</div><div class="scoreline"><div class="bar"><i style="width:${x.score}%"></i></div><span class="score">${x.score}/100</span></div><div class="cardfoot"><small>${x.updated} · Điểm thử nghiệm</small><a class="open" href="${x.url}" target="_blank" rel="noopener">Mở TikTok ↗</a></div></div></article>`).join("");
+}
+["search","country","sort"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
+$("refresh").addEventListener("click",()=>{render();$("refresh").textContent="✓ Đã cập nhật";setTimeout(()=>$("refresh").textContent="↻ Làm mới",1200)});
+render();
+</script>
+</body></html>
